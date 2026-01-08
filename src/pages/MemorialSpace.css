@@ -1,0 +1,323 @@
+.memorial-space {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FFE8D6 50%, #FFD4B3 100%);
+}
+
+/* 顶部导航 */
+.memorial-nav {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  display: flex;
+  gap: 12px;
+}
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-color);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+}
+
+.nav-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* 主场景 */
+.memorial-scene {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+/* 背景 */
+.scene-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.window-frame {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 400px;
+  height: 60%;
+  border: 8px solid rgba(139, 90, 43, 0.3);
+  border-radius: 8px;
+  background: rgba(135, 206, 250, 0.2);
+  box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.3);
+}
+
+.window-light {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  animation: lightShift 8s ease-in-out infinite;
+}
+
+@keyframes lightShift {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(-10px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(10px);
+  }
+}
+
+.plant {
+  position: absolute;
+  width: 80px;
+  height: 120px;
+  background: linear-gradient(135deg, #90EE90 0%, #228B22 100%);
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.plant::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, #90EE90 0%, #228B22 100%);
+  border-radius: 50%;
+}
+
+.plant-1 {
+  bottom: 15%;
+  left: 10%;
+  animation: plantSway 4s ease-in-out infinite;
+}
+
+.plant-2 {
+  bottom: 15%;
+  right: 10%;
+  animation: plantSway 4s ease-in-out infinite 2s;
+}
+
+@keyframes plantSway {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+/* 场景物件 */
+.scene-objects {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 30px;
+  align-items: center;
+  justify-items: center;
+  padding-top: 40px;
+}
+
+/* 相框居中 */
+.photo-frame {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* 香薰/蜡烛在相框左侧 */
+.lighting-ritual {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+/* 饭盆在相框右侧 */
+.feeding-ritual {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+}
+
+/* 日记本在第二行居中 */
+.diary-book {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* 信箱在右侧边缘 */
+.mailbox-ritual {
+  grid-column: 3;
+  grid-row: 3;
+  justify-self: start;
+  position: relative;
+  bottom: auto;
+  right: auto;
+}
+
+/* 相框 */
+.photo-frame {
+  width: 200px;
+  height: 200px;
+  padding: 12px;
+  background: linear-gradient(135deg, #F5F5DC 0%, #E6E6FA 100%);
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 2px 8px rgba(255, 255, 255, 0.5);
+  position: relative;
+  animation: float 4s ease-in-out infinite;
+  margin: 0 auto;
+}
+
+.photo-frame::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.frame-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.frame-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 日记本 */
+.diary-book {
+  width: 120px;
+  height: 90px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.diary-book:hover {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.diary-cover {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-radius: 4px 8px 8px 4px;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset -2px 0 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.diary-cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.diary-title {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 480px) {
+  .memorial-nav {
+    top: 15px;
+    right: 15px;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .photo-frame {
+    width: 160px;
+    height: 160px;
+  }
+
+  .scene-objects {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 24px;
+    padding-top: 20px;
+  }
+
+  .photo-frame,
+  .lighting-ritual,
+  .feeding-ritual,
+  .diary-book,
+  .mailbox-ritual {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: center;
+  }
+
+  .lighting-ritual,
+  .feeding-ritual {
+    justify-self: center;
+  }
+}
+

@@ -1,0 +1,234 @@
+.mailbox-ritual {
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.mailbox-ritual:hover {
+  transform: scale(1.1);
+}
+
+.mailbox {
+  width: 80px;
+  height: 60px;
+  position: relative;
+}
+
+.mailbox-body {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.mailbox-door {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70%;
+  background: linear-gradient(135deg, #A0522D 0%, #8B4513 100%);
+  border-radius: 8px 8px 0 0;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.mailbox-door::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+}
+
+.mailbox-flag {
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  width: 20px;
+  height: 30px;
+  background: #FF6347;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%);
+  transform-origin: bottom right;
+  animation: flagWave 3s ease-in-out infinite;
+}
+
+@keyframes flagWave {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+/* 信件编辑 */
+.letter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.letter-container {
+  width: 100%;
+  max-width: 500px;
+  animation: slideUp 0.3s ease-out;
+}
+
+.letter-paper {
+  width: 100%;
+  min-height: 400px;
+  background: linear-gradient(135deg, #FFFEF0 0%, #FFF8DC 100%);
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 0, 0, 0.1);
+}
+
+.letter-header {
+  margin-bottom: 24px;
+}
+
+.letter-header h3 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-color);
+  text-align: center;
+}
+
+.letter-content {
+  flex: 1;
+  width: 100%;
+  min-height: 200px;
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-color);
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: inherit;
+}
+
+.letter-content::placeholder {
+  color: var(--text-light);
+}
+
+.letter-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.letter-count {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.send-button {
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  background: linear-gradient(135deg, #FFB6C1 0%, #FFA07A 100%);
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(255, 182, 193, 0.3);
+}
+
+.send-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 182, 193, 0.4);
+}
+
+.send-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 发送动画 */
+.letter-paper.sending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.letter-sending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.paper-plane {
+  font-size: 48px;
+  animation: flyAway 1.5s ease-out forwards;
+}
+
+@keyframes flyAway {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(200px, -200px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.sending-text {
+  font-size: 16px;
+  color: var(--text-light);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@media (max-width: 480px) {
+  .letter-paper {
+    padding: 24px;
+    min-height: 350px;
+  }
+
+  .letter-content {
+    min-height: 150px;
+  }
+}
+

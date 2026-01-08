@@ -1,0 +1,236 @@
+.feeding-ritual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.food-bowl {
+  width: 100px;
+  height: 60px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s;
+}
+
+.food-bowl:hover {
+  transform: scale(1.1);
+}
+
+.food-bowl.empty {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.bowl-inner {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #E8E8E8 0%, #D3D3D3 100%);
+  border-radius: 50% 50% 0 0;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.food-content {
+  width: 80%;
+  height: 80%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fillBowl 0.5s ease-out;
+}
+
+.food-emoji {
+  font-size: 32px;
+  animation: bounce 0.5s ease-out;
+}
+
+@keyframes fillBowl {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.emoji-bubbles {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 100px;
+  pointer-events: none;
+}
+
+.emoji-bubble {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px) translateX(var(--random-x, 0));
+    opacity: 0;
+  }
+}
+
+.emoji-bubble:nth-child(1) {
+  left: 20%;
+  --random-x: -20px;
+}
+
+.emoji-bubble:nth-child(2) {
+  left: 40%;
+  --random-x: 10px;
+}
+
+.emoji-bubble:nth-child(3) {
+  left: 50%;
+  --random-x: -10px;
+}
+
+.emoji-bubble:nth-child(4) {
+  left: 60%;
+  --random-x: 20px;
+}
+
+.emoji-bubble:nth-child(5) {
+  left: 80%;
+  --random-x: -15px;
+}
+
+.feeding-hint {
+  font-size: 12px;
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.8);
+  padding: 4px 12px;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.feeding-hint.empty {
+  color: var(--text-light);
+}
+
+/* 投喂菜单 */
+.feeding-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.feeding-menu {
+  width: 100%;
+  max-height: 60vh;
+  background: linear-gradient(180deg, #FFF8F0 0%, #FFE8D6 100%);
+  border-radius: 24px 24px 0 0;
+  padding: 24px;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.15);
+  animation: slideUp 0.3s ease-out;
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.menu-header h3 {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 24px;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.close-btn:hover {
+  background: rgba(0, 0, 0, 0.1);
+  transform: rotate(90deg);
+}
+
+.menu-options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.food-option {
+  padding: 20px;
+  background: white;
+  border: 2px solid #FFE4E1;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.food-option:hover {
+  border-color: #FFB6C1;
+  transform: translateX(8px);
+  box-shadow: 0 4px 12px rgba(255, 182, 193, 0.2);
+}
+
+.food-option:active {
+  transform: translateX(4px) scale(0.98);
+}
+
+.food-emoji-large {
+  font-size: 32px;
+}
+
+.food-label {
+  font-size: 16px;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
